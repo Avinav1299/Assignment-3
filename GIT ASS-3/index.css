@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Live Validation Form</title>
+
+<style>
+  .form-control { margin-bottom: 15px; }
+  .error { color: red; font-size: 14px; display: none; }
+
+  input:invalid {
+    border: 2px solid red;
+  }
+
+  input:valid {
+    border: 2px solid green;
+  }
+</style>
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<form novalidate>
+
+  <!-- Username -->
+  <div class="form-control">
+    <label>Username (3–10 chars)</label><br>
+    <input type="text" required minlength="3" maxlength="10"
+           oninput="this.nextElementSibling.style.display = this.checkValidity() ? 'none' : 'block'">
+    <div class="error">Username must be 3–10 characters</div>
+  </div>
+
+  <!-- Email -->
+  <div class="form-control">
+    <label>Email</label><br>
+    <input type="email" required
+           pattern="[A-Za-z]+@[A-Za-z]{3}\.[A-Za-z]{2,3}"
+           oninput="this.nextElementSibling.style.display = this.checkValidity() ? 'none' : 'block'">
+    <div class="error">Enter valid email (example@abc.com)</div>
+  </div>
+
+  <!-- Phone Number -->
+  <div class="form-control">
+    <label>Phone Number (10 digits)</label><br>
+    <input type="tel" required pattern="[0-9]{10}"
+           oninput="this.nextElementSibling.style.display = this.checkValidity() ? 'none' : 'block'">
+    <div class="error">Enter valid 10 digit phone number</div>
+  </div>
+
+  <!-- Password -->
+  <div class="form-control">
+    <label>Password (min 6 chars)</label><br>
+    <input type="password" id="password" required minlength="6"
+           oninput="this.nextElementSibling.style.display = this.checkValidity() ? 'none' : 'block'">
+    <div class="error">Password must be at least 6 characters</div>
+  </div>
+
+  <!-- Confirm Password -->
+  <div class="form-control">
+    <label>Confirm Password</label><br>
+    <input type="password" required
+           oninput="this.nextElementSibling.style.display =
+           (this.value === document.getElementById('password').value && this.value.length>=6)
+           ? 'none' : 'block'">
+    <div class="error">Passwords do not match</div>
+  </div>
+
+</form>
+
+</body>
+</html>
